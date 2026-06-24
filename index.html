@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar PV Client Pre-Qualification & Sales Profile Form</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f7fa;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    padding: 40px;
+  }
+  .header {
+    text-align: center;
+    border-bottom: 3px solid #f4a261;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+  }
+  .header h1 {
+    color: #2a9d8f;
+    margin: 0 0 8px 0;
+    font-size: 28px;
+  }
+  .header p {
+    color: #777;
+    margin: 0;
+    font-size: 14px;
+  }
+  .meta-bar {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    font-size: 12px;
+    color: #666;
+  }
+  .meta-item input {
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 12px;
+    width: 140px;
+  }
+  .section {
+    margin-bottom: 35px;
+    padding: 25px;
+    background: #fafbfc;
+    border-radius: 10px;
+    border-left: 5px solid #2a9d8f;
+    page-break-inside: avoid;
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #264653;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon {
+    width: 32px;
+    height: 32px;
+    background: #2a9d8f;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 18px;
+  }
+  .form-group {
+    flex: 1;
+    min-width: 250px;
+  }
+  .form-group.full {
+    flex: 1 1 100%;
+  }
+  .form-group.half {
+    flex: 1 1 45%;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  input[type="number"],
+  input[type="date"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+    background: #fff;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #2a9d8f;
+  }
+  textarea {
+    min-height: 80px;
+    resize: vertical;
+  }
+  .radio-group, .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .radio-group label, .checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    text-transform: none;
+    cursor: pointer;
+    padding: 10px 16px;
+    background: #fff;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: all 0.2s;
+    line-height: 1.4;
+  }
+  .radio-group label:hover, .checkbox-group label:hover {
+    border-color: #2a9d8f;
+    background: #e8f6f4;
+  }
+  .radio-group input, .checkbox-group input {
+    width: 18px;
+    height: 18px;
+    accent-color: #2a9d8f;
+    flex-shrink: 0;
+  }
+  .rating-scale {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .rating-scale label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    min-width: 50px;
+    text-align: center;
+  }
+  .rating-scale label:hover {
+    border-color: #f4a261;
+    background: #fff5eb;
+  }
+  .rating-scale input {
+    width: 20px;
+    height: 20px;
+  }
+  .highlight-box {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+    font-size: 13px;
+    color: #856404;
+  }
+  .info-box {
+    background: #d1ecf1;
+    border: 1px solid #17a2b8;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+    font-size: 13px;
+    color: #0c5460;
+  }
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .badge-hot { background: #ff6b6b; color: white; }
+  .badge-warm { background: #f4a261; color: white; }
+  .badge-cold { background: #74c0fc; color: white; }
+  .print-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #2a9d8f;
+    color: white;
+    border: none;
+    padding: 16px 28px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(42,157,143,0.4);
+    z-index: 1000;
+  }
+  .print-btn:hover { background: #21867a; }
+  @media print {
+    body { background: white; padding: 0; }
+    .container { box-shadow: none; max-width: 100%; padding: 20px; }
+    .print-btn { display: none; }
+    .section { break-inside: avoid; page-break-inside: avoid; }
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 600px) {
+    .two-col { grid-template-columns: 1fr; }
+    .container { padding: 20px; }
+    .meta-bar { flex-direction: column; align-items: center; }
+  }
+  .score-box {
+    background: #264653;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 20px;
+  }
+  .score-box h3 { margin: 0 0 10px 0; font-size: 14px; opacity: 0.8; }
+  .score-box .score { font-size: 42px; font-weight: 800; color: #f4a261; }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 15px 0;
+  }
+  .score-item {
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 8px;
+  }
+  .score-item .val { font-size: 24px; font-weight: 700; color: #f4a261; }
+  .score-item .lbl { font-size: 11px; opacity: 0.7; }
+  table.quick-ref {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin: 10px 0;
+  }
+  table.quick-ref th, table.quick-ref td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+  }
+  table.quick-ref th {
+    background: #2a9d8f;
+    color: white;
+  }
+  table.quick-ref tr:nth-child(even) { background: #f9f9f9; }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">🖨️ Print to PDF</button>
+
+<div class="container">
+
+  <div class="header">
+    <h1>☀️ Solar PV Client Pre-Qualification Form</h1>
+    <p>Sales Profile & Technical Assessment | Cold Call Follow-Up | Malaysia 2026</p>
+    <div class="meta-bar">
+      <span class="meta-item">Form ID: <input type="text" placeholder="SOL-2026-___"></span>
+      <span class="meta-item">Date: <input type="date"></span>
+      <span class="meta-item">Sales Rep: <input type="text" placeholder="Your Name"></span>
+      <span class="meta-item">Source: <input type="text" placeholder="Business card / Referral / Cold call"></span>
+    </div>
+  </div>
+
+  <!-- SECTION 1: BASIC CLIENT INFO -->
+  <div class="section">
+    <div class="section-title"><span class="icon">1</span> CLIENT IDENTIFICATION</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Company / Organization Name</label>
+        <input type="text" placeholder="e.g. Nutrivera Manufacturing Sdn Bhd">
+      </div>
+      <div class="form-group">
+        <label>Company Registration No (SSM)</label>
+        <input type="text" placeholder="e.g. 1234567-A">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Primary Contact Person</label>
+        <input type="text" placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label>Designation / Role</label>
+        <input type="text" placeholder="e.g. Managing Director, Facilities Manager">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Direct Phone / Mobile</label>
+        <input type="tel" placeholder="e.g. +6012-3456789">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="email@company.com">
+      </div>
+      <div class="form-group">
+        <label>WhatsApp Available?</label>
+        <select>
+          <option>-- Select --</option>
+          <option>Yes - Same as mobile</option>
+          <option>Yes - Different number</option>
+          <option>No</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group full">
+        <label>Full Business Address</label>
+        <textarea placeholder="Complete address including postcode and state"></textarea>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Industry Sector</label>
+        <select>
+          <option>-- Select --</option>
+          <option>Manufacturing / Factory</option>
+          <option>Warehouse / Logistics</option>
+          <option>Commercial Office</option>
+          <option>Retail / F&B</option>
+          <option>Property Development</option>
+          <option>Construction / Engineering</option>
+          <option>Education / Institution</option>
+          <option>Healthcare</option>
+          <option>Hotel / Hospitality</option>
+          <option>Data Center / IT</option>
+          <option>Community / NGO / Cooperative</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Business Type</label>
+        <select>
+          <option>-- Select --</option>
+          <option>Sole Proprietorship</option>
+          <option>Partnership</option>
+          <option>Private Limited (Sdn Bhd)</option>
+          <option>Public Listed</option>
+          <option>Multinational / Foreign</option>
+          <option>Government / GLC</option>
+          <option>Cooperative</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Number of Employees</label>
+        <select>
+          <option>-- Select --</option>
+          <option>1-10</option>
+          <option>11-50</option>
+          <option>51-200</option>
+          <option>201-500</option>
+          <option>500+</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: TECHNICAL ASSESSMENT -->
+  <div class="section">
+    <div class="section-title"><span class="icon">2</span> TECHNICAL SITE ASSESSMENT</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Property Ownership Status</label>
+        <div class="radio-group">
+          <label><input type="radio" name="ownership"> Own Building</label>
+          <label><input type="radio" name="ownership"> Lease / Rent</label>
+          <label><input type="radio" name="ownership"> Under Developer</label>
+          <label><input type="radio" name="ownership"> Multiple Properties</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Building Type (for solar installation)</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox"> Factory / Industrial</label>
+          <label><input type="checkbox"> Warehouse / Godown</label>
+          <label><input type="checkbox"> Office Building</label>
+          <label><input type="checkbox"> Shoplot / Retail</label>
+          <label><input type="checkbox"> Bungalow / Residential</label>
+          <label><input type="checkbox"> Open Land / Ground Mount</label>
+          <label><input type="checkbox"> Carpark / Canopy</label>
+          <label><input type="checkbox"> Other</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Approximate Rooftop / Land Area (sq ft)</label>
+        <input type="number" placeholder="e.g. 10000">
+      </div>
+      <div class="form-group">
+        <label>Roof Type / Material</label>
+        <select>
+          <option>-- Select --</option>
+          <option>Metal Deck / Zinc</option>
+          <option>Concrete Flat Roof</option>
+          <option>Tiles (Clay / Concrete)</option>
+          <option>Composite / Sandwich Panel</option>
+          <option>Asbestos (requires special handling)</option>
+          <option>Ground Mount</option>
+          <option>Carport Structure</option>
+          <option>Unknown / Needs Survey</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Roof Age / Condition</label>
+        <select>
+          <option>-- Select --</option>
+          <option>New (< 2 years)</option>
+          <option>Good (2-10 years)</option>
+          <option>Average (10-20 years)</option>
+          <option>Old (> 20 years) — needs replacement first</option>
+          <option>Unknown</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Roof Orientation (primary direction)</label>
+        <div class="radio-group">
+          <label><input type="radio" name="orientation"> North</label>
+          <label><input type="radio" name="orientation"> South</label>
+          <label><input type="radio" name="orientation"> East</label>
+          <label><input type="radio" name="orientation"> West</label>
+          <label><input type="radio" name="orientation"> Flat / Multi-direction</label>
+          <label><input type="radio" name="orientation"> Unknown</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Shading Issues? (trees, buildings, structures)</label>
+        <div class="radio-group">
+          <label><input type="radio" name="shading"> None — Clear exposure</label>
+          <label><input type="radio" name="shading"> Minor — Partial morning/evening</label>
+          <label><input type="radio" name="shading"> Moderate — Needs assessment</label>
+          <label><input type="radio" name="shading"> Heavy — Significant obstruction</label>
+          <label><input type="radio" name="shading"> Unknown — Site survey needed</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>💡 2026 POLICY UPDATE — Solar ATAP (replaced NEM 3.0 from Jan 2026):</strong><br>
+      • <strong>No quota</strong> — apply anytime | <strong>10-year contract</strong> with TNB<br>
+      • <strong>Domestic:</strong> Credits at RM0.27–0.37/kWh (by band) | <strong>C&I:</strong> System Marginal Price (SMP)<br>
+      • ⚠️ <strong>Credits do NOT carry forward month-to-month</strong> — right-sizing is critical!<br>
+      • NEM 1.0/2.0/3.0 existing users: credits until 2030–2035 (original contract)
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Current TNB Account Number(s)</label>
+        <input type="text" placeholder="For bill analysis">
+      </div>
+      <div class="form-group">
+        <label>TNB Tariff Category</label>
+        <select>
+          <option>-- Select --</option>
+          <option>Commercial (C1/C2)</option>
+          <option>Industrial (E1/E2/E3)</option>
+          <option>Medium Voltage (MV)</option>
+          <option>Low Voltage (LV)</option>
+          <option>Domestic (Tariff A)</option>
+          <option>Don't Know</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Average Monthly Electricity Bill (RM)</label>
+        <input type="number" placeholder="e.g. 8500">
+      </div>
+      <div class="form-group">
+        <label>Peak Demand (kW) — if known</label>
+        <input type="number" placeholder="e.g. 150">
+      </div>
+      <div class="form-group">
+        <label>Monthly Consumption (kWh) — if known</label>
+        <input type="number" placeholder="e.g. 12000">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Operating Hours (when is power used?)</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox"> Daytime only (9am-5pm)</label>
+          <label><input type="checkbox"> Extended (7am-7pm)</label>
+          <label><input type="checkbox"> 24/7 Operations</label>
+          <label><input type="checkbox"> Shift work (night heavy)</label>
+          <label><input type="checkbox"> Weekends only</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Existing Electrical Infrastructure</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox"> 3-Phase supply</label>
+          <label><input type="checkbox"> Single-phase only</label>
+          <label><input type="checkbox"> Existing DB / Switchboard</label>
+          <label><input type="checkbox"> Space for inverter</label>
+          <label><input type="checkbox"> Net Metering ready</label>
+          <label><input type="checkbox"> Needs upgrade</label>
+          <label><input type="checkbox"> Unknown — needs inspection</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>📐 QUICK SIZING ESTIMATE (Internal Use):</strong><br>
+      Based on ~RM <input type="number" placeholder="bill" style="width:80px; display:inline; padding:3px;"> /month bill → 
+      Est. system: <input type="text" placeholder="e.g. 50 kWp" style="width:100px; display:inline; padding:3px;"> | 
+      Roof needed: <input type="text" placeholder="e.g. 3,500 sq ft" style="width:130px; display:inline; padding:3px;"> | 
+      Est. annual savings: RM <input type="number" placeholder="0" style="width:100px; display:inline; padding:3px;">
+    </div>
+  </div>
+
+  <!-- SECTION 3: SALES QUALIFICATION (BANT) -->
+  <div class="section">
+    <div class="section-title"><span class="icon">3</span> SALES QUALIFICATION — BANT FRAMEWORK</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label><strong>B</strong>UDGET — What is their budget range?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="budget"> No budget allocated yet</label>
+          <label><input type="radio" name="budget"> RM 50K - 100K</label>
+          <label><input type="radio" name="budget"> RM 100K - 300K</label>
+          <label><input type="radio" name="budget"> RM 300K - 500K</label>
+          <label><input type="radio" name="budget"> RM 500K - 1M</label>
+          <label><input type="radio" name="budget"> RM 1M+</label>
+          <label><input type="radio" name="budget"> Open — needs proposal</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label><strong>A</strong>UTHORITY — Who makes the final decision?</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox"> Owner / MD / CEO (Direct)</label>
+          <label><input type="checkbox"> Board of Directors</label>
+          <label><input type="checkbox"> Facilities / Engineering Manager</label>
+          <label><input type="checkbox"> Finance / CFO</label>
+          <label><input type="checkbox"> Parent company overseas</label>
+          <label><input type="checkbox"> Committee / Cooperative vote</label>
+          <label><input type="checkbox"> Unknown — need to identify</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label><strong>N</strong>EED — How strong is the pain/need?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="need"> 🔥 Critical — Bills are killing them, need immediate relief</label>
+          <label><input type="radio" name="need"> ⚡ Strong — High bills, actively looking for solutions</label>
+          <label><input type="radio" name="need"> 💡 Moderate — Interested, exploring options</label>
+          <label><input type="radio" name="need"> ❄️ Low — Nice to have, not urgent</label>
+          <label><input type="radio" name="need"> 🚫 No need — Just gathering info</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label><strong>T</strong>IMELINE — When do they want to proceed?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="timeline"> ASAP (within 1 month)</label>
+          <label><input type="radio" name="timeline"> Short-term (1-3 months)</label>
+          <label><input type="radio" name="timeline"> Medium-term (3-6 months)</label>
+          <label><input type="radio" name="timeline"> Long-term (6-12 months)</label>
+          <label><input type="radio" name="timeline"> No timeline — just exploring</label>
+          <label><input type="radio" name="timeline"> Dependent on budget approval</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: MOTIVATION & OBJECTIONS -->
+  <div class="section">
+    <div class="section-title"><span class="icon">4</span> CLIENT MOTIVATION & OBJECTIONS</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Primary Motivation for Solar (rank top 3)</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox"> 💰 Reduce electricity bills</label>
+          <label><input type="checkbox"> 🌱 ESG / Sustainability / Green image</label>
+          <label><input type="checkbox"> 📈 Solar ATAP / Export to grid</label>
+          <label><input type="checkbox"> 🏭 Energy independence / Backup power</label>
+          <label><input type="checkbox"> 📊 Corporate KPI / ISO 14001 / Reporting</label>
+          <label><input type="checkbox"> 🏗️ New building — integrate from design</label>
+          <label><input type="checkbox"> 💹 ROI / Investment returns</label>
+          <label><input type="checkbox"> 🏛️ GITA Tax Incentive (60-100% allowance, expires Dec 2026!)</label>
+          <label><input type="checkbox"> 👥 Peer pressure / Competitor has it</label>
+          <label><input type="checkbox"> ⚡ TNB tariff increase fear</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>🏛️ GITA TAX INCENTIVE 2026 (For Sales Pitch):</strong><br>
+      • <strong>60-100% Green Investment Tax Allowance</strong> on solar capex (Tier 1: 100%, Tier 2: 60%)<br>
+      • Offset against <strong>70% of statutory income</strong> | Unused balance <strong>carries forward indefinitely</strong><br>
+      • Example: RM 800K system → RM 480K allowance → <strong>~RM 115,200 tax saving</strong> (24% corp rate)<br>
+      • ⚠️ <strong>DEADLINE: Apply before Dec 31, 2026</strong> | Must apply BEFORE purchasing equipment<br>
+      • Must be <strong>MyHIJAU-listed</strong> equipment | Apply through <strong>MIDA</strong>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Objections / Concerns Raised</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox"> 💵 Too expensive / No budget</label>
+          <label><input type="checkbox"> ⏱️ Payback period too long</label>
+          <label><input type="checkbox"> 🔧 Maintenance worries</label>
+          <label><input type="checkbox"> 🏠 Roof warranty / damage concerns</label>
+          <label><input type="checkbox"> 📉 Technology will get cheaper</label>
+          <label><input type="checkbox"> 🤝 Need board / partner approval</label>
+          <label><input type="checkbox"> 📋 Complicated process / permits</label>
+          <label><input type="checkbox"> 🌧️ Weather / Durability doubts</label>
+          <label><input type="checkbox"> 🏢 Lease building — can't install</label>
+          <label><input type="checkbox"> 🔄 Already talking to other vendors</label>
+          <label><input type="checkbox"> ❓ Lack of trust / First time hearing</label>
+          <label><input type="checkbox"> 📉 Solar ATAP credits don't carry forward — sizing concern</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group full">
+        <label>Specific Objections / Notes (record exact words)</label>
+        <textarea placeholder="Record exact words they used — helps tailor follow-up. Note emotional triggers, specific numbers mentioned, competitor names, etc."></textarea>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Have they received quotes from competitors?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="competitor"> Yes — already have quotes</label>
+          <label><input type="radio" name="competitor"> Yes — but only exploring</label>
+          <label><input type="radio" name="competitor"> No — we are first</label>
+          <label><input type="radio" name="competitor"> Not sure</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group full">
+        <label>If yes, which competitors mentioned?</label>
+        <input type="text" placeholder="e.g. Setia FA, Tokugawa, IJR Solar, Solarvest, Plus Xnergy, Trexon, etc.">
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: FINANCING PREFERENCE -->
+  <div class="section">
+    <div class="section-title"><span class="icon">5</span> FINANCING & PURCHASE PREFERENCE</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Preferred Payment / Financing Model</label>
+        <div class="radio-group">
+          <label><input type="radio" name="financing"> 💰 Cash Purchase (CAPEX)</label>
+          <label><input type="radio" name="financing"> 🏦 Bank Loan / Hire Purchase (3.5-5% p.a.)</label>
+          <label><input type="radio" name="financing"> 📝 Solar Leasing (OPEX model)</label>
+          <label><input type="radio" name="financing"> 🤝 Power Purchase Agreement (PPA) — RM0 upfront</label>
+          <label><input type="radio" name="financing"> 🏛️ MGTC Green Financing (2% subsidy, min RM50K)</label>
+          <label><input type="radio" name="financing"> 🏛️ GITA + Bank Loan Stack</label>
+          <label><input type="radio" name="financing"> ❓ Open to discussion</label>
+        </div>
+      </div>
+    </div>
+
+    <table class="quick-ref">
+      <tr><th>Financing Option</th><th>Rate</th><th>Tenure</th><th>Best For</th></tr>
+      <tr><td>Public Bank Green</td><td>3.5% p.a.</td><td>Up to 10 yrs</td><td>Lowest rate</td></tr>
+      <tr><td>CIMB Green Financing-i</td><td>3.88% p.a.</td><td>Up to 10 yrs</td><td>Long tenure</td></tr>
+      <tr><td>Maybank Green</td><td>4.0% p.a.</td><td>Up to 10 yrs</td><td>Quick approval</td></tr>
+      <tr><td>MGTC GTFS</td><td>2% subsidy</td><td>Varies</td><td>Gov-backed, min RM50K</td></tr>
+      <tr><td>PPA / Lease</td><td>0%</td><td>10-20 yrs</td><td>Zero upfront</td></tr>
+    </table>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Expected ROI / Payback Period</label>
+        <select>
+          <option>-- Select --</option>
+          <option>< 3 years</option>
+          <option>3-5 years</option>
+          <option>5-7 years</option>
+          <option>7-10 years</option>
+          <option>No specific expectation</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>GITA / Tax Incentive Awareness</label>
+        <select>
+          <option>-- Select --</option>
+          <option>Yes — aware of GITA 60-100% allowance</option>
+          <option>Yes — aware of Accelerated Capital Allowance</option>
+          <option>Vaguely aware</option>
+          <option>No — needs education (MAJOR selling point!)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: LEAD SCORING -->
+  <div class="section">
+    <div class="section-title"><span class="icon">6</span> LEAD SCORING & NEXT ACTIONS</div>
+
+    <div class="two-col">
+      <div>
+        <label>Lead Temperature</label>
+        <div class="radio-group">
+          <label><input type="radio" name="temperature"> <span class="badge badge-hot">HOT 🔥</span> — Ready to buy</label>
+          <label><input type="radio" name="temperature"> <span class="badge badge-warm">WARM 🌤️</span> — Interested, needs nurturing</label>
+          <label><input type="radio" name="temperature"> <span class="badge badge-cold">COLD ❄️</span> — Long-term prospect</label>
+        </div>
+      </div>
+      <div>
+        <label>Lead Score (1-100)</label>
+        <div class="rating-scale">
+          <label><input type="radio" name="score">20</label>
+          <label><input type="radio" name="score">40</label>
+          <label><input type="radio" name="score">60</label>
+          <label><input type="radio" name="score">80</label>
+          <label><input type="radio" name="score">100</label>
+        </div>
+        <p style="font-size:11px; color:#888; margin-top:5px;">Score: Budget(25) + Authority(25) + Need(25) + Timeline(25)</p>
+      </div>
+    </div>
+
+    <div class="form-row" style="margin-top:20px;">
+      <div class="form-group">
+        <label>Next Action Required</label>
+        <select>
+          <option>-- Select --</option>
+          <option>📅 Schedule site survey / technical visit</option>
+          <option>📄 Send formal quotation / proposal</option>
+          <option>📊 Request 3 months TNB bills for analysis</option>
+          <option>🤝 Meeting with decision maker(s)</option>
+          <option>📧 Send case studies / references / portfolio</option>
+          <option>💰 Discuss financing options (GITA + loan stack)</option>
+          <option>🏗️ Coordinate with property owner (if leased)</option>
+          <option>📋 Submit GITA pre-application to MIDA</option>
+          <option>⏳ Follow up in ___ weeks</option>
+          <option>❌ Disqualify — not viable</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Follow-Up Date</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Assigned To</label>
+        <input type="text" placeholder="Sales rep / engineer name">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group full">
+        <label>Call Notes / Key Takeaways</label>
+        <textarea placeholder="Everything important from the conversation: personal details, concerns, commitments made, referrals given, emotional state, best time to call back..."></textarea>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group full">
+        <label>Internal Remarks / Strategy</label>
+        <textarea placeholder="Your private notes: pricing strategy, competitor intel, relationship dynamics, best approach angle, who to bring to next meeting..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: REFERRAL NETWORK -->
+  <div class="section">
+    <div class="section-title"><span class="icon">7</span> REFERRAL & NETWORK EXPANSION</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Did they mention other properties/sites?</label>
+        <textarea placeholder="e.g. 'We have 3 other factories in Shah Alam and Klang' — MULTIPLY THE DEAL SIZE!"></textarea>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Referrals given?</label>
+        <textarea placeholder="Names, companies, contact numbers of referrals — GOLD MINE!"></textarea>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Connected to any of our existing clients?</label>
+        <input type="text" placeholder="e.g. 'Brother owns MTR Solutions' — use for social proof">
+      </div>
+    </div>
+  </div>
+
+  <!-- SCORE SUMMARY -->
+  <div class="score-box">
+    <h3>LEAD QUALITY SCORECARD</h3>
+    <div class="score-grid">
+      <div class="score-item">
+        <div class="val">__/25</div>
+        <div class="lbl">BUDGET</div>
+      </div>
+      <div class="score-item">
+        <div class="val">__/25</div>
+        <div class="lbl">AUTHORITY</div>
+      </div>
+      <div class="score-item">
+        <div class="val">__/25</div>
+        <div class="lbl">NEED</div>
+      </div>
+      <div class="score-item">
+        <div class="val">__/25</div>
+        <div class="lbl">TIMELINE</div>
+      </div>
+    </div>
+    <div class="score">__/100</div>
+    <p style="margin:10px 0 0 0; font-size:13px; opacity:0.8;">
+      🟢 70-100 = HOT LEAD &nbsp;|&nbsp; 🟡 50-69 = WARM LEAD &nbsp;|&nbsp; 🔴 <50 = COLD LEAD
+    </p>
+  </div>
+
+  <div style="text-align:center; margin-top:40px; padding-top:20px; border-top:2px solid #eee; color:#999; font-size:12px;">
+    <p><strong>Solar PV Pre-Qualification Form</strong> | MI-Services | Updated June 2026</p>
+    <p>Includes: Solar ATAP policy, GITA tax incentives, Malaysia bank financing rates</p>
+    <p style="margin-top:5px; color:#2a9d8f; font-weight:600;">🕌 Built with integrity. No riba. No deception. Transparent solar for all.</p>
+  </div>
+
+</div>
+
+</body>
+</html>
